@@ -1,0 +1,422 @@
+{% extends 'basic.html' %}
+{% block title %}Product Page - Electro Mart{% endblock %}
+{% block body %}
+{% load static %}
+<!-- //navigation -->
+
+<!-- banner-2 -->
+<div class="page-head_agile_info_w3l inner-checkout-page">
+    <div class="container py-5">
+        <h3 class="title-style text-white pt-5"><span>Product</span> Page</h3>
+        <ul class="w3_short pt-3 pb-5">
+            <li>
+                <a href="{% url 'index.html' %}" class="text-white">Home</a>
+                <i class="fa fa-angle-right mx-2 text-white" aria-hidden="true"></i>
+            </li>
+            <li class="text-light">Product</li>
+        </ul>
+    </div>
+</div>
+<!-- //banner-2 -->
+<!-- page -->
+<div class="services-breadcrumb">
+    <div class="agile_inner_breadcrumb">
+
+    </div>
+</div>
+<!-- //page -->
+<div style="margin: 8px auto; display: block; text-align:center;">
+
+    <!---728x90--->
+
+
+</div>
+<form action="/addtocart" method="post">
+    {% csrf_token %}
+    <!-- Single Page -->
+    <div class="banner-bootom-w3-agileits py-5">
+        <div class="container py-md-5 py-4">
+            <div class="row align-items-center">
+
+                <!-- Product Image -->
+                <div class="col-lg-5 col-md-6 product-image-column">
+                    <img src="/media/{{productdetails.Pro_image}}"
+                         data-imagezoom="true"
+                         class="single-product-image"
+                         alt="{{productdetails.Pro_name}}">
+                </div>
+
+                <!-- Product Details -->
+                <div class="col-lg-7 col-md-6 product-details-column simpleCart_shelfItem">
+
+                    <h3 class="single-product-name">
+                        {{productdetails.Pro_name}}
+                    </h3>
+
+                    <p class="single-product-price">
+                        ₹{{productdetails.Pro_price}}
+                    </p>
+                    {% if available_stock > 0 %}
+                    <p class="text-success font-weight-bold">
+                        <i class="fas fa-check-circle"></i>
+                        In Stock: {{ available_stock }} units available
+                    </p>
+                    {% else %}
+                    <p class="text-danger font-weight-bold">
+                        <i class="fas fa-times-circle"></i>
+                        Out of Stock
+                    </p>
+                    {% endif %}
+                    <label class="single-product-delivery">Free Delivery</label>
+
+                    <div class="single-infoagile">
+                        <ul>
+                            <li class="mb-3">Cash on Delivery Eligible.</li>
+                            <li class="mb-3">Shipping Speed to Delivery.</li>
+                            <li class="mb-3">EMIs from Rs. 100/month.</li>
+                            <li class="mb-3">Bank Offer Extra 5% off* with Axis Bank Buzz Credit Card</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-single-w3l">
+                        <p class="my-3">
+                            <i class="far fa-hand-point-right mr-2"></i>
+                            1 Year Manufacturer Warranty
+                        </p>
+
+                        <div class="single-product-description">
+                            <h5>Product Description</h5>
+                            <p>{{productdetails.Pro_description}}</p>
+                        </div>
+
+                        <p class="my-sm-4 my-3">
+                            <i class="far fa-hand-point-right mr-2"></i>
+                            Net banking & Credit/ Debit/ ATM card
+                        </p>
+                    </div>
+
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-sm-3">
+                    <div class="input-group">
+            <span class="input-group-prepend">
+                <button type="button" class="btn btn-outline-secondary btn-number" data-type="minus" data-field="quant[1]">
+                    <span class="fa fa-minus"></span>
+                </button>
+            </span>
+
+                        <input type="number"
+                               name="quant[1]"
+                               class="form-control input-number"
+                               value="1"
+                               min="1"
+                               max="{{ available_stock }}"
+                               {% if available_stock <= 0 %}disabled{% endif %}
+                        required>
+
+                        <span class="input-group-append">
+                <button type="button" class="btn btn-outline-secondary btn-number" data-type="plus"
+                        data-field="quant[1]">
+                    <span class="fa fa-plus"></span>
+                </button>
+            </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="occasion-cart">
+            <div class="">
+
+                <fieldset>
+                    <input type="hidden" name="pid" value="{{productdetails.id}}"/>
+                    <input type="hidden" name="pname" value="{{productdetails.Pro_name}}"/>
+                    <input type="hidden" name="amount" value="{{productdetails.Pro_price}}"/>
+                    {% if available_stock > 0 %}
+                    <input type="submit" name="submit" value="Add to cart" class="btn btn-style"/>
+                    {% else %}
+                    <input type="submit" value="Out of Stock" class="btn btn-secondary" disabled/>
+                    {% endif %}
+                </fieldset>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- //Single Page -->
+
+
+<!-- middle section -->
+<div style="margin: 8px auto; display: block; text-align:center;">
+
+    <!---728x90--->
+
+</div>
+<!-- footer -->
+
+<!-- //copyright -->
+
+<!-- js-files -->
+<!-- common jquery plugin -->
+<script src=" {% static 'js/jquery-3.3.1.min.js' %} "></script>
+<!-- //common jquery plugin -->
+
+<!-- here stars scrolling icon -->
+<script type="text/javascript">
+		$(document).ready(function () {
+			/*
+			    var defaults = {
+			    containerID: 'toTop', // fading element id
+			    containerHoverID: 'toTopHover', // fading element hover id
+			    scrollSpeed: 1200,
+			    easingType: 'linear' 
+			    };
+			*/
+
+			$().UItoTop({
+				easingType: 'easeOutQuart'
+			});
+
+		});
+
+</script>
+<!-- //here ends scrolling icon -->
+<!-- js -->
+<script src=" {% static 'js/jquery-1.11.1.min.js' %} "></script>
+<!-- //js -->
+<!-- start-smoth-scrolling -->
+<script type="text/javascript" src=" {% static 'js/move-top.js' %} "></script>
+<script type="text/javascript" src=" {% static 'js/easing.js' %} "></script>
+<script type="text/javascript">
+		jQuery(document).ready(function ($) {
+			$(".scroll").click(function (event) {
+				event.preventDefault();
+				$('html,body').animate({
+					scrollTop: $(this.hash).offset().top
+				}, 1000);
+			});
+		});
+
+</script>
+<!-- start-smoth-scrolling -->
+
+<!-- nav smooth scroll -->
+<script>
+		$(document).ready(function () {
+			$(".dropdown").hover(
+				function () {
+					$('.dropdown-menu', this).stop(true, true).slideDown("fast");
+					$(this).toggleClass('open');
+				},
+				function () {
+					$('.dropdown-menu', this).stop(true, true).slideUp("fast");
+					$(this).toggleClass('open');
+				}
+			);
+		});
+
+</script>
+<!-- //nav smooth scroll -->
+
+<!-- popup modal (for location)-->
+<script src=" {% static 'js/jquery.magnific-popup.js' %} "></script>
+<script>
+		$(document).ready(function () {
+			$('.popup-with-zoom-anim').magnificPopup({
+				type: 'inline',
+				fixedContentPos: false,
+				fixedBgPos: true,
+				overflowY: 'auto',
+				closeBtnInside: true,
+				preloader: false,
+				midClick: true,
+				removalDelay: 300,
+				mainClass: 'my-mfp-zoom-in'
+			});
+
+		});
+
+</script>
+<!-- //popup modal (for location)-->
+
+<!-- plus minus-js -->
+<script>
+$('.btn-number').click(function(e){
+    e.preventDefault();
+
+    fieldName = $(this).attr('data-field');
+    type      = $(this).attr('data-type');
+    var input = $("input[name='"+fieldName+"']");
+    var currentVal = parseInt(input.val());
+    if (!isNaN(currentVal)) {
+        if(type == 'minus') {
+
+            if(currentVal > input.attr('min')) {
+                input.val(currentVal - 1).change();
+            }
+<!--            if(parseInt(input.val()) == input.attr('min')) {-->
+<!--                $(this).attr('disabled', true);-->
+<!--            }-->
+
+        } else if(type == 'plus') {
+
+            if(currentVal < input.attr('max')) {
+                input.val(currentVal + 1).change();
+            }
+<!--            if(parseInt(input.val()) == input.attr('max')) {-->
+<!--                $(this).attr('disabled', true);-->
+<!--            }-->
+
+        }
+    } else {
+        input.val(0);
+    }
+});
+$('.input-number').focusin(function(){
+   $(this).data('oldValue', $(this).val());
+});
+$('.input-number').change(function() {
+
+    minValue =  parseInt($(this).attr('min'));
+    maxValue =  parseInt($(this).attr('max'));
+    valueCurrent = parseInt($(this).val());
+
+    name = $(this).attr('name');
+    if(valueCurrent >= minValue) {
+        $(".btn-number[data-type='minus'][data-field='"+name+"']").removeAttr('disabled')
+    } else {
+        alert('Sorry, the minimum value was reached');
+        $(this).val($(this).data('oldValue'));
+    }
+    if(valueCurrent <= maxValue) {
+        $(".btn-number[data-type='plus'][data-field='"+name+"']").removeAttr('disabled')
+    } else {
+        alert('Sorry, the maximum value was reached');
+        $(this).val($(this).data('oldValue'));
+    }
+});
+
+$(".input-number").keydown(function (e) {
+    // Allow: backspace, delete, tab, escape, enter and .
+    if ($.inArray(e.keyCode, [46, 8, 9, 27, 13, 190]) !== -1 ||
+         // Allow: Ctrl+A
+        (e.keyCode == 65 && e.ctrlKey === true) ||
+         // Allow: home, end, left, right
+        (e.keyCode >= 35 && e.keyCode <= 39)) {
+             // let it happen, don't do anything
+             return;
+    }
+    // Ensure that it is a number and stop the keypress
+    if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+        e.preventDefault();
+    }
+});
+
+
+</script>
+<!-- //cart-js -->
+
+<!-- password-script -->
+<script>
+		window.onload = function () {
+			document.getElementById("password1").onchange = validatePassword;
+			document.getElementById("password2").onchange = validatePassword;
+		}
+
+		function validatePassword() {
+			var pass2 = document.getElementById("password2").value;
+			var pass1 = document.getElementById("password1").value;
+			if (pass1 != pass2)
+				document.getElementById("password2").setCustomValidity("Passwords Don't Match");
+			else
+				document.getElementById("password2").setCustomValidity('');
+			//empty string means no validation error
+		}
+
+</script>
+<!-- //password-script -->
+
+<!-- imagezoom -->
+<script src=" {% static 'js/imagezoom.js' %} "></script>
+<!-- //imagezoom -->
+
+<!-- flexslider -->
+<link rel="stylesheet" href=" {% static 'css/flexslider.css' %} " type="text/css" media="screen"/>
+
+<script src=" {% static 'js/jquery.flexslider.js' %} "></script>
+<script>
+		// Can also be used with $(document).ready()
+		$(window).load(function () {
+			$('.flexslider').flexslider({
+				animation: "slide",
+				controlNav: "thumbnails"
+			});
+		});
+
+</script>
+<!-- //FlexSlider-->
+
+<!-- theme switch js (light and dark)-->
+<script src=" {% static 'js/theme-change.js' %} "></script>
+<script>
+		function autoType(elementClass, typingSpeed) {
+			var thhis = $(elementClass);
+			thhis.css({
+				"position": "relative",
+				"display": "inline-block"
+			});
+			thhis.prepend('<div class="cursor" style="right: initial; left:0;"></div>');
+			thhis = thhis.find(".text-js");
+			var text = thhis.text().trim().split('');
+			var amntOfChars = text.length;
+			var newString = "";
+			thhis.text("|");
+			setTimeout(function () {
+				thhis.css("opacity", 1);
+				thhis.prev().removeAttr("style");
+				thhis.text("");
+				for (var i = 0; i < amntOfChars; i++) {
+					(function (i, char) {
+						setTimeout(function () {
+							newString += char;
+							thhis.text(newString);
+						}, i * typingSpeed);
+					})(i + 1, text[i]);
+				}
+			}, 1500);
+		}
+
+		$(document).ready(function () {
+			// Now to start autoTyping just call the autoType function with the 
+			// class of outer div
+			// The second paramter is the speed between each letter is typed.   
+			autoType(".type-js", 200);
+		});
+
+</script>
+<!-- //theme switch js (light and dark)-->
+
+<!-- disable body scroll which navbar is in active -->
+<script>
+		$(function () {
+			$('.navbar-toggler').click(function () {
+				$('body').toggleClass('noscroll');
+			})
+		});
+
+</script>
+<!-- //disable body scroll which navbar is in active -->
+
+<!--bootstrap-->
+<script src=" {% static 'js/bootstrap.min.js' %} "></script>
+<!-- //bootstrap-->
+<!-- //Js scripts -->
+
+</body>
+
+
+{% endblock %}

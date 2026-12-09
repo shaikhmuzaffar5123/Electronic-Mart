@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+{% block content %}
+
+<meta http-equiv="content-type" content="text/html;charset=UTF-8"/>
+<head>
+    <title>{% block title%} {% endblock %}</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Custom-Files -->
+    <link href=" {% static 'css/bootstrap.css' %} " rel="stylesheet" type="text/css" media="all"/>
+    <!-- Bootstrap css -->
+    <link href=" {% static 'css/style.css' %} " rel="stylesheet" type="text/css" media="all"/>
+    <!-- Main css -->
+    <link rel="stylesheet" href=" {% static 'css/fontawesome-all.css' %} ">
+    <!-- Font-Awesome-Icons-CSS -->
+    <link href=" {% static 'css/popuo-box.css' %} " rel="stylesheet" type="text/css" media="all"/>
+    <!-- pop-up-box -->
+    <link href=" {% static 'css/menu.css' %} " rel="stylesheet" type="text/css" media="all"/>
+    <!-- menu style -->
+    <!-- //Custom-Files -->
+
+    <!-- web fonts -->
+    <link href="http://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"
+          rel="stylesheet">
+    <!-- //web fonts -->
+<!--    <link rel="stylesheet" type="text/css" rel="stylesheet" target="_blank" href="{% static 'css/profile.css' %}">-->
+<!--    <script src="{% static 'js/responsive.js' %}"></script>-->
+</head>
+
+<body>
+<!--<script src=" {% static '../../../../../../../m.servedby-buysellads.com/monetization.js' %} "-->
+<!--        type="text/javascript"></script>-->
+<!-- top-header -->
+<div class="agile-main-top">
+    <div class="container">
+        <div class="row main-top-w3l py-2">
+            <div class="col-lg-3 col-sm-4 header-most-top">
+                <p class=" text-lg-left text-center">Welcome to our shop!</p>
+            </div>
+            <div class="col-lg-9 col-sm-8 header-right ml-auto text-sm-right text-center">
+                <!-- header lists -->
+                <ul class="top-header-lists">
+                    {% if request.session.log_user %}
+                    <li class="mx-3">
+                        <a href="/logout">
+                            <i class="fas fa-sign-in-alt mr-1"></i> Log Out </a>
+                    </li>
+                    {% if profiledata.Name == None %}
+                    <li class="mx-3">
+                        <a href="#" data-toggle="modal" data-target="#exampleModalCenterProfile">
+                            <i class="fas fa-sign-in-alt mr-1"></i> Profile</a>
+                    </li>
+                    {% else %}
+
+                    <li class="mx-3">
+                        <a href="/yourprofile">
+                            <i class="fas fa-sign-in-alt mr-1"></i> Profile</a>
+                    </li>
+                    {% endif %}
+
+
+                    {% else %}
+                    <li class="mx-3">
+                        <a href="#login" data-toggle="modal" data-target="#exampleModal" class="">
+                            <i class="fas fa-sign-in-alt mr-1"></i> Log In </a>
+                    </li>
+                    <li>
+                        <a href="#register" data-toggle="modal" data-target="#exampleModal2" class="">
+                            <i class="fas fa-sign-out-alt mr-1"></i>Register </a>
+                    </li>
+                    {% endif %}
+                </ul>
+                <!-- //header lists -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Button trigger modal(select-location) -->
+
+<!-- //shop locator (popup) -->
+<!-- modals -->
+<!-- log in -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Log In</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="/checkuser" method="post" enctype="multipart/form-data" class="modern-login-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Email" name="email" required="">
+                    </div>
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="password" id="loginPassword"
+                                        class="form-control"
+                                        placeholder="Password"
+                                        name="password" required>
+                            <div class="input-group-append">
+                        <button class="btn btn-outline-secondary"
+                        type="button"
+                        onclick="toggleLoginPassword()">
+                        <i class="fas fa-eye" id="loginEye"></i>
+                    </button>
+                    </div>
+                        </div>
+                    </div>
+
+                    <div class="right-w3l">
+                        <input type="submit" class="form-control" value="Log in">
+                    </div>
+
+                    <p class="text-center dont-do mt-3">Don't have an account?
+                        <a href="#" data-toggle="modal" data-target="#exampleModal2">
+                            Register Now</a>
+                    </p>
+                    <p class="text-center dont-do mt-3">Forgot Password?
+                        <a href="#" data-toggle="modal" data-target="#exampleModalForgot">
+                            Click here</a>
+                    </p>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="exampleModalForgot" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Forgot Password</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="/forgotpassword" method="post" enctype="multipart/form-data" class="modern-forgot-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Email" name="email" required="">
+                    </div>
+                    <div class="right-w3l">
+                        <input type="submit" class="form-control" value="Submit">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- register -->
+<div class="modal fade" id="exampleModal2" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Register</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="/viewdata" method="post" enctype="multipart/form-data" class="modern-register-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Email" name="email" required="">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="form-control" placeholder="Phone" name="phone" pattern="[6789][0-9]{9}"
+                               required="">
+                    </div>
+
+<div class="form-group">
+    <div class="input-group">
+        <input type="password" id="registerPassword"
+               class="form-control" placeholder="Password"
+               name="Password" required="">
+
+        <div class="input-group-append">
+            <button class="btn btn-outline-secondary" type="button"
+                    onclick="toggleRegisterPassword('registerPassword', 'registerEye')">
+                <i class="fas fa-eye" id="registerEye"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="password" id="confirmPassword"
+                                   class="form-control" placeholder="Confirm Password"
+                                   name="Confirm Password" required="">
+
+                            <div class="input-group-append">
+                                <button class="btn btn-outline-secondary" type="button"
+                                        onclick="toggleRegisterPassword('confirmPassword', 'confirmEye')">
+                                    <i class="fas fa-eye" id="confirmEye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-w3l">
+                        <input type="submit" class="form-control" value="Register">
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- //modal -->
+
+<!-- Profile -->
+<div class="modal fade" id="exampleModalCenterProfile" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Complete Profile:</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="/completeprofile" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label class="mb-2">Name:</label>
+                        <input type="text" class="form-control" placeholder="Name" name="name" required="">
+                    </div>
+                    <div class="form-group">
+                        <label class="mb-2">DOB:</label>
+                        <input type="date" class="form-control" placeholder="Date of Birth" name="dob" required="">
+                    </div>
+                    <div class="form-group">
+                        <label class="mb-2">Address</label>
+                        <input type="text" class="form-control" id="address" name="address" placeholder="Address"
+                               required="">
+                    </div>
+                    <div class="form-group">
+                        <label for="dp">Upload Profile Picture:</label>
+                        <input type="file" name="dp" id="dp" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Choose a Area:</label>
+                        <select id="areaname" name="areaname">
+                            {% for a in areadetail %}
+                            <option value="{{a.id}}">{{a.Area_name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Choose a City:</label>
+                        <select id="cityname" name="cityname">
+                            {% for city in citydetail %}
+                            <option value="{{city.id}}">{{city.City_name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Choose a State:</label>
+                        <select id="statename" name="statename">
+                            {% for s in statedetail %}
+                            <option value="{{s.id}}">{{s.State_name}}</option>
+                            {% endfor %}
+                        </select>
+
+                    </div>
+
+                    <div class="right-w3l">
+                        <input type="submit" class="form-control" value="Register">
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- //Profile -->
+
+<!-- //top-header -->
+
+<!-- header-bottom-->
+<div class="header-bot my-md-4 my-3" id="site-header">
+    <div class="container">
+        <div class="row header-bot_inner_wthreeinfo_header_mid align-items-center">
+            <!-- logo -->
+            <div class="col-lg-3 col-md-4 logo_agile">
+                <h1>
+                    <a href="{% url 'index.html' %}"><span>E</span>lectro <span>M</span>art</a>
+                </h1>
+            </div>
+            <!-- //logo -->
+            <!-- header-bot -->
+            <div class="col-lg-9 col-md-8 header">
+                <div class="row">
+                    <!-- search -->
+                    <div class="col-lg-9 col-sm-8 agileits_search">
+                        <form class="form-inline" action="/searchresult" style="max-width:600px;">{% csrf_token %}
+                            <input class="form-control" type="search" name="search"
+                                   placeholder="Search for products, brands and more" aria-label="Search" required>
+                            <button class="btn" type="submit"><i class="fa fa-search"
+                                                                 aria-hidden="true"></i></button>
+                        </form>
+                    </div>
+                    <!-- //search -->
+                    <!-- cart details -->
+                    <div
+                            class="col-lg-3 col-sm-4 top_nav_right text-center mt-sm-0 mt-2 d-flex align-items-center justify-content-between">
+                        <div class="cart-store">
+                            <!-- toggle switch for light and dark theme -->
+                            <div class="cont-ser-position">
+                                <nav class="navigation">
+                                    <div class="theme-switch-wrapper">
+                                        <label class="theme-switch" for="checkbox">
+                                            <input type="checkbox" id="checkbox">
+                                            <div class="mode-container">
+                                                <i class="gg-sun"></i>
+                                                <i class="gg-moon"></i>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </nav>
+                            </div>
+                            <!-- //toggle switch for light and dark theme -->
+                        </div>
+                        {% if request.session.log_user %}
+                        <div class="wthreecartaits wthreecartaits2 cart cart box_1">
+                            <form action="/cart" class="last text-right">
+                                <input type="hidden" name="cmd" value="_cart">
+                                <input type="hidden" name="display" value="1">
+                                <button class="btn w3view-cart p-0" type="submit" name="submit" value="">
+                                    <img src=" {% static 'images/cart.png' %} " alt="" class="img-fluid"> Cart
+                                </button>
+                            </form>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <!-- //cart details -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- shop locator (popup) -->
+<!-- //header-bottom -->
+<!-- navigation -->
+<div class="navbar-inner">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light">
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse"
+                    data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav text-center ml-auto">
+                    <li {% if request.resolver_match.url_name == 'index.html' %} class="nav-item active mr-lg-2 mb-lg-0 mb-2" {% endif %} >
+                    <a class="nav-link" href=" {% url 'index.html' %} ">Home<span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item dropdown mr-lg-2 mb-lg-0 mb-2">
+                        <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            All Categories
+                        </a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="/categorywiseproduct/1">Mobiles</a>
+                            <a class="dropdown-item" href="/categorywiseproduct/3">Headphones</a>
+                            <a class="dropdown-item" href="/categorywiseproduct/4">Computers & Laptops</a>
+                            <a class="dropdown-item" href="/categorywiseproduct/6">Tv & Video</a>
+                            <a class="dropdown-item" href="/categorywiseproduct/7">iPad & Tablets</a>
+                            <a class="dropdown-item" href="/categorywiseproduct/8">Cameras & Camcorders</a>
+                            <a class="dropdown-item" href="/categorywiseproduct/9">Home Audio & Theater</a>
+                        </div>
+
+                    </li>
+
+                    <li {% if request.resolver_match.url_name == 'about.html' %} class="nav-item active mr-lg-2 mb-lg-0 mb-2" {% endif %}>
+                    <a class="nav-link" href=" {% url 'about.html' %} ">About Us</a>
+                    </li>
+                    <li {% if request.resolver_match.url_name == 'product.html' %} class="nav-item active mr-lg-2 mb-lg-0 mb-2" {% endif %}>
+                    <a class="nav-link" href=" {% url 'product.html' %} ">New Arrivals</a>
+                    </li>
+                    <li {% if request.resolver_match.url_name == 'contact.html' %} class="nav-item active mr-lg-2 mb-lg-0 mb-2" {% endif %}>
+                    <a class="nav-link" href=" {% url 'contact.html' %} ">Contact Us</a>
+                    </li>
+                    {% if request.session.log_user %}
+                    <li {% if request.resolver_match.url_name == 'yourorders.html' %} class="nav-item active mr-lg-2 mb-lg-0 mb-2" {% endif %}>
+                    <a class="nav-link" href=" {% url 'yourorders.html' %} ">Your Orders</a>
+                    </li>{% endif %}
+                </ul>
+            </div>
+        </nav>
+    </div>
+</div>
+<!-- //navigation -->
+<div class="container-fluid px-0">
+    <div class="container-fluid px-0 py-5">
+        {% block body %} {% endblock %}
+    </div>
+</div>
+<!-- banner -->
+<!-- footer -->
+<footer>
+    <!-- footer third section -->
+    <div class="w3l-middlefooter-sec">
+        <div class="container-fluid px-4 py-5">
+            <div class="row footer-info w3-agileits-info">
+                <!-- footer categories -->
+                <div class="col-md-3 col-sm-6 footer-grids">
+                    <h3 class="mb-3">Categories</h3>
+                    <ul>
+                        <li class="mb-3">
+                            <a href="/categorywiseproduct/1">Mobiles</a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="/categorywiseproduct/3">Headphones</a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="/categorywiseproduct/4">Computers & Laptops</a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="/categorywiseproduct/6">Tv & Video</a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="/categorywiseproduct/7">iPad & Tablets</a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="/categorywiseproduct/8">Cameras & Camcorders</a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="/categorywiseproduct/9">Home Audio & Theater</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- //footer categories -->
+                <!-- quick links -->
+                <div class="col-md-3 col-sm-6 footer-grids mt-sm-0 mt-4">
+                    <h3 class="mb-3">Quick Links</h3>
+                    <ul>
+                        <li class="mb-3">
+                            <a href="/about">About Us</a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="/contact">Contact Us</a>
+                        </li>
+
+                    </ul>
+                </div>
+                <div class="col-md-3 col-sm-6 footer-grids mt-md-0 mt-4">
+                    <h3 class="mb-3">Get in Touch</h3>
+                    <ul>
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker"></i> Mkc, Ahmedabad.
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-mobile"></i><a href="tel:+1223456790"> 12 2345 6790</a></li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone"></i><a href="tel:+1136721890">+11 3672 1890</a></li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope-open"></i>
+                            <a href="mailto:example@mail.com"> mail 1@example.com</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope-open"></i>
+                            <a href=" {% static 'mailto:example@mail.com' %} "> mail 2@example.com</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3 col-sm-6 footer-grids w3l-agileits mt-md-0 mt-4">
+                    <!-- newsletter -->
+
+                    <!-- //newsletter -->
+                    <!-- social icons -->
+                    <div class="footer-grids  w3l-socialmk mt-3">
+                        <h3 class="mb-3">Follow Us on</h3>
+                        <div class="social">
+                            <ul>
+                                <li>
+                                    <a class="icon fb" href="#">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="icon tw" href="#">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="icon gp" href="#">
+                                        <i class="fab fa-google-plus-g"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- //social icons -->
+                </div>
+            </div>
+            <!-- //quick links -->
+        </div>
+    </div>
+</footer>
+<!-- //footer -->
+<!-- js-files -->
+<!-- common jquery plugin -->
+<!--<script src=" {% static 'js/jquery-3.3.1.min.js' %} "></script>-->
+<script src="{% static 'js/jquery-1.11.1.min.js' %}"></script>
+<!-- //common jquery plugin -->
+
+<!-- here stars scrolling icon -->
+<!-- Scrolling scripts -->
+<script src="{% static 'js/easing.js' %}"></script>
+<script src="{% static 'js/move-top.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        if ($.fn.UItoTop) {
+            $().UItoTop({
+                easingType: 'easeOutQuart'
+            });
+        }
+    });
+
+
+</script>
+<script type="text/javascript">
+		jQuery(document).ready(function ($) {
+			$(".scroll").click(function (event) {
+				event.preventDefault();
+				$('html,body').animate({
+					scrollTop: $(this.hash).offset().top
+				}, 1000);
+			});
+		});
+
+
+</script>
+<!-- start-smoth-scrolling -->
+
+<!-- nav smooth scroll -->
+<script>
+
+</script>
+<!-- //nav smooth scroll -->
+
+<!-- popup modal (for location)-->
+<script src=" {% static 'js/jquery.magnific-popup.js' %} "></script>
+<script>
+		$(document).ready(function () {
+			$('.popup-with-zoom-anim').magnificPopup({
+				type: 'inline',
+				fixedContentPos: false,
+				fixedBgPos: true,
+				overflowY: 'auto',
+				closeBtnInside: true,
+				preloader: false,
+				midClick: true,
+				removalDelay: 300,
+				mainClass: 'my-mfp-zoom-in'
+			});
+
+		});
+
+
+</script>
+<!-- //popup modal (for location)-->
+
+<!-- scroll seller -->
+<script src=" {% static 'js/scroll.js' %} "></script>
+<!-- //scroll seller -->
+
+<!-- cart-js -->
+
+<!-- //cart-js -->
+
+<!-- password-script -->
+<script>
+		window.onload = function () {
+    var password1 = document.getElementById("password1");
+    var password2 = document.getElementById("password2");
+
+    if (password1) {
+        password1.onchange = validatePassword;
+    }
+
+    if (password2) {
+        password2.onchange = validatePassword;
+    }
+}
+
+		function validatePassword() {
+			var pass2 = document.getElementById("password2").value;
+			var pass1 = document.getElementById("password1").value;
+			if (pass1 != pass2)
+				document.getElementById("password2").setCustomValidity("Passwords Don't Match");
+			else
+				document.getElementById("password2").setCustomValidity('');
+			//empty string means no validation error
+		}
+
+
+</script>
+<!-- //password-script -->
+
+<!-- theme switch js (light and dark)-->
+<script src=" {% static 'js/theme-change.js' %} "></script>
+<script>
+		function autoType(elementClass, typingSpeed) {
+			var thhis = $(elementClass);
+			thhis.css({
+				"position": "relative",
+				"display": "inline-block"
+			});
+			thhis.prepend('<div class="cursor" style="right: initial; left:0;"></div>');
+			thhis = thhis.find(".text-js");
+			var text = thhis.text().trim().split('');
+			var amntOfChars = text.length;
+			var newString = "";
+			thhis.text("|");
+			setTimeout(function () {
+				thhis.css("opacity", 1);
+				thhis.prev().removeAttr("style");
+				thhis.text("");
+				for (var i = 0; i < amntOfChars; i++) {
+					(function (i, char) {
+						setTimeout(function () {
+							newString += char;
+							thhis.text(newString);
+						}, i * typingSpeed);
+					})(i + 1, text[i]);
+				}
+			}, 1500);
+		}
+
+		$(document).ready(function () {
+			// Now to start autoTyping just call the autoType function with the
+			// class of outer div
+			// The second paramter is the speed between each letter is typed.
+			autoType(".type-js", 200);
+		});
+
+
+</script>
+<!-- //theme switch js (light and dark)-->
+
+<!-- disable body scroll which navbar is in active -->
+<script>
+		$(function () {
+			$('.navbar-toggler').click(function () {
+				$('body').toggleClass('noscroll');
+			})
+		});
+
+
+</script>
+<!-- //disable body scroll which navbar is in active -->
+<script>
+    function toggleLoginPassword() {
+        var password = document.getElementById("loginPassword");
+        var eye = document.getElementById("loginEye");
+
+        if (password.type === "password") {
+            password.type = "text";
+            eye.classList.remove("fa-eye");
+            eye.classList.add("fa-eye-slash");
+        } else {
+            password.type = "password";
+            eye.classList.remove("fa-eye-slash");
+            eye.classList.add("fa-eye");
+        }
+    }
+</script>
+<script>
+    function toggleRegisterPassword(inputId, eyeId) {
+        var password = document.getElementById(inputId);
+        var eye = document.getElementById(eyeId);
+
+        if (password.type === "password") {
+            password.type = "text";
+            eye.classList.replace("fa-eye", "fa-eye-slash");
+        } else {
+            password.type = "password";
+            eye.classList.replace("fa-eye-slash", "fa-eye");
+        }
+    }
+</script>
+<!--bootstrap-->
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src=" {% static 'js/bootstrap.min.js' %} "></script>
+<!-- //bootstrap-->
+<!-- //Js scripts -->
+<script>
+    $(document).ready(function () {
+        $('.dropdown-toggle').on('click', function (e) {
+            e.preventDefault();
+
+            $(this).next('.dropdown-menu').toggle();
+        });
+    });
+</script>
+{% block js %} {% endblock %}
+</body>
+{% endblock content %}
+</html>

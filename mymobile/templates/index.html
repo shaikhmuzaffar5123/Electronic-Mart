@@ -1,0 +1,221 @@
+{% extends 'basic.html' %}
+{% block title %}Home - Electro Mart{% endblock %}
+
+
+{% block body %}
+{% include 'messages.html' %}
+{% load static %}
+
+
+<!-- banner -->
+<div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel" data-interval="6000" data-pause="hover">
+
+    <!-- Indicators -->
+    <ol class="carousel-indicators">
+        <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+        <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+    </ol>
+
+    <!-- Slider Images -->
+    <div class="carousel-inner">
+
+        <div class="carousel-item item1 active">
+            <div class="banner-style">
+                <div class="container">
+                    <div class="w3l-space-banner">
+                        <div class="carousel-caption-banner">
+                            <p>Get flat <span>10%</span> Cashback</p>
+                            <h3 class="mt-2">Exciting Deals on Televisions</h3>
+                            <a class="btn btn-style mt-4" href="/categorywiseproduct/3">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-item item2">
+            <div class="banner-style">
+                <div class="container">
+                    <div class="w3l-space-banner">
+                        <div class="carousel-caption-banner">
+                            <p>Top <span>Brands</span> lowest <span>Prices</span></p>
+                            <h3 class="mt-2">Wide Range of Mobile Phones!</h3>
+                            <a class="btn btn-style mt-4" href="/categorywiseproduct/1">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Previous Arrow -->
+    <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Previous</span>
+    </a>
+
+    <!-- Next Arrow -->
+    <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Next</span>
+    </a>
+
+</div>
+<!-- //banner -->
+<div style="margin: 8px auto; display: block; text-align:center;">
+
+    <!---728x90--->
+
+
+</div>
+<!-- top Products -->
+<div class="ads-grid py-5">
+    <div class="container-fluid px-4 py-md-5 py-4">
+        <!-- tittle heading -->
+        <h3 class="tittle-w3l text-center mb-lg-5 mb-sm-4 mb-3">
+            <span class="font-weight-normal">Our</span> New Products</h3>
+        <!-- //tittle heading -->
+        <div class="row">
+            <!-- product right -->
+            <div class="col-lg-3 mt-lg-0 mt-4 p-lg-0 order-lg-first order-last">
+                <div class="side-bar p-sm-4 p-3">
+                    <!-- reviews -->
+
+                    <!-- //reviews -->
+                    <!-- price -->
+                    <div class="range py-2">
+                        <h3 class="agileits-sear-head mb-3">Electronics</h3>
+                        <div class="w3l-range">
+                            <ul>
+                                <li>
+                                    <a href="/categorywiseproduct/1">Mobiles</a>
+                                </li>
+                                <li class="my-1">
+                                    <a href="/categorywiseproduct/3">Headphones</a>
+                                </li>
+                                <li>
+                                    <a href="/categorywiseproduct/4">Computers & Laptops</a>
+                                </li>
+                                <li class="my-1">
+                                    <a href="/categorywiseproduct/6">Tv & Video</a>
+                                </li>
+                                <li>
+                                    <a href="/categorywiseproduct/7">iPad & Tablets</a>
+                                </li>
+                                <li class="mt-1">
+                                    <a href="/categorywiseproduct/8">Cameras & Camcorders</a>
+                                </li>
+                                <li class="mt-1">
+                                    <a href="/categorywiseproduct/9">Home Audio & Theater</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- //price -->
+                    <!-- discounts -->
+                    <!-- //discounts -->
+                    <!-- electronics -->
+                    <!-- //electronics -->
+                    <!-- delivery -->
+                    <!-- //delivery -->
+                    <!-- arrivals -->
+                    <!-- //arrivals -->
+                    <!-- best seller -->
+                    <!-- //best seller -->
+                </div>
+                <!-- //product right -->
+            </div>
+            <!-- product left -->
+            <div class="agileinfo-ads-display col-lg-9 order-lg-last order-first">
+                <div class="wrapper">
+                    <!-- first section -->
+                    <div class="product-sec1 px-lg-4">
+                        <div class="row">{% for p in productdetails %}
+
+                            <div class="col-md-4 product-men">
+                                <div class="men-pro-item simpleCart_shelfItem">
+                                    <div class="men-thumb-item text-center">
+                                        <img src="/media/{{p.Pro_image}}" alt="{{p.Pro_name}}">
+
+                                    </div>
+                                    <div class="item-info-product text-center mt-2">
+                                        <h4 class="pt-1">
+                                            <a href="/single/{{p.id}}">{{p.Pro_name}}</a>
+                                        </h4>
+                                        <div class="info-product-price">
+                                            <span class="item_price">Rs. {{p.Pro_price}}</span>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            {% endfor %}
+
+                            <!-- Product Pagination -->
+                            <div class="d-flex justify-content-center align-items-center mt-4 mb-3">
+
+                                {% if productdetails.has_previous %}
+                                <a href="?page={{ productdetails.previous_page_number }}"
+                                   class="btn btn-outline-dark mx-2">
+                                    Previous
+                                </a>
+                                {% endif %}
+
+                                <span class="mx-3">
+        Page {{ productdetails.number }} of {{ productdetails.paginator.num_pages }}
+    </span>
+
+                                {% if productdetails.has_next %}
+                                <a href="?page={{ productdetails.next_page_number }}"
+                                   class="btn btn-dark mx-2">
+                                    Next
+                                </a>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- //first section -->
+                    <!-- second section -->
+
+                    <!-- //second section -->
+                    <!-- third section -->
+
+                    <!-- //third section -->
+                    <!-- fourth section -->
+
+                    <!-- //fourth section -->
+                    <!-- 5th section -->
+
+                    <!-- 5th section -->
+                </div>
+            </div>
+            <!-- //product left -->
+        </div>
+    </div>
+</div>
+<!-- //top products -->
+
+<!-- middle section -->
+
+
+<div class="row">
+    <div class="col-lg-6">
+
+    </div>
+    <div class="col-lg-4 ">
+        <a href="/product" class="btn btn-style btn-style-secondary ">View all Products</a>
+    </div>
+</div>
+
+
+<!-- middle section -->
+<div style="margin: 8px auto; display: block; text-align:center;">
+
+    <!---728x90--->
+
+</div>
+{% endblock %}

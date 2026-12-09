@@ -1,0 +1,179 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | Electro Mart</title>
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .edit-container {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .edit-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #222;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            min-height: 42px;
+        }
+
+        .profile-preview {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            border: 3px solid #eee;
+        }
+
+        .btn-save {
+            background: #ff6b00;
+            color: white;
+            padding: 10px 28px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .btn-save:hover {
+            background: #e65f00;
+            color: white;
+        }
+
+        .btn-cancel {
+            padding: 10px 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="edit-container">
+
+        <h2>Edit My Profile</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group text-center">
+                {% if profiledata.dp %}
+                    <img src="{{ profiledata.dp.url }}"
+                         class="profile-preview"
+                         alt="Profile Photo">
+                {% endif %}
+
+                <br>
+                <label>Change Profile Photo</label>
+                <input type="file" name="dp" class="form-control" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name"
+                       class="form-control"
+                       value="{{ profiledata.Name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" name="dob"
+                       class="form-control"
+                       value="{{ profiledata.Dob|date:'Y-m-d' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" class="form-control"
+                       value="{{ profiledata.L_id.Email }}" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" class="form-control"
+                       value="{{ profiledata.L_id.Phone }}" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <textarea name="address" class="form-control"
+                          rows="3" required>{{ profiledata.Address }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>State</label>
+                <select name="statename" class="form-control" required>
+                    {% for s in statedetail %}
+                        <option value="{{ s.id }}"
+                            {% if s.id == profiledata.State_id.id %}selected{% endif %}>
+                            {{ s }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <select name="cityname" class="form-control" required>
+                    {% for c in citydetail %}
+                        <option value="{{ c.id }}"
+                            {% if c.id == profiledata.City.id %}selected{% endif %}>
+                            {{ c }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Area</label>
+                <select name="areaname" class="form-control" required>
+                    {% for a in areadetail %}
+                        <option value="{{ a.id }}"
+                            {% if a.id == profiledata.Area_id.id %}selected{% endif %}>
+                            {{ a }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-save">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'yourprofile' %}"
+                   class="btn btn-secondary btn-cancel">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
